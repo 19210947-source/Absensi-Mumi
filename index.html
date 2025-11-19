@@ -1,0 +1,1791 @@
+<!doctype html>
+<html lang="id">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absen Digital Baitul A'laa</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            overflow-x: hidden;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px;
+            min-height: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+        }
+
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100%;
+            padding: 40px 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 400px;
+            width: 100%;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: #667eea;
+            font-size: 28px;
+            margin: 0 0 10px 0;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        .main-screen {
+            display: none;
+        }
+
+        .header-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .header-card {
+                padding: 20px 15px;
+                margin-bottom: 15px;
+                border-radius: 15px;
+            }
+        }
+
+        .school-name {
+            color: #667eea;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .school-name {
+                font-size: 22px;
+            }
+        }
+
+        .school-address {
+            color: #666;
+            font-size: 16px;
+            margin: 0 0 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .school-address {
+                font-size: 13px;
+            }
+        }
+
+        .date-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 15px;
+            display: inline-block;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .date-info {
+                font-size: 14px;
+                padding: 12px 20px;
+            }
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .action-buttons {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .btn {
+                padding: 16px 20px;
+                font-size: 15px;
+                width: 100%;
+            }
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .attendance-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .attendance-card {
+                padding: 20px 15px;
+                border-radius: 15px;
+                margin-bottom: 15px;
+            }
+        }
+
+        .card-title {
+            color: #333;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .card-title {
+                font-size: 18px;
+                margin: 0 0 15px 0;
+                padding-bottom: 8px;
+            }
+        }
+
+        .attendance-grid {
+            display: grid;
+            gap: 15px;
+        }
+
+        .attendance-item {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 15px;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .attendance-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 15px;
+            }
+        }
+
+        .attendance-item:hover {
+            background: #e8eaff;
+            transform: translateX(5px);
+        }
+
+        @media (max-width: 768px) {
+            .attendance-item:hover {
+                transform: none;
+            }
+        }
+
+        .student-info {
+            flex: 1;
+        }
+
+        .student-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin: 0 0 5px 0;
+        }
+
+        @media (max-width: 768px) {
+            .student-name {
+                font-size: 16px;
+            }
+        }
+
+        .student-nisn {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+
+        .status-badge {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            min-width: 100px;
+        }
+
+        @media (max-width: 768px) {
+            .status-badge {
+                width: 100%;
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+        }
+
+        .status-hadir {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-izin {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-alfa {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-belum {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+
+        .status-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .status-buttons {
+                width: 100%;
+                gap: 10px;
+            }
+        }
+
+        .btn-status {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        @media (max-width: 768px) {
+            .btn-status {
+                flex: 1;
+                padding: 12px 10px;
+                font-size: 13px;
+            }
+        }
+
+        .btn-izin {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .btn-alfa {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-status:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-delete {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #dc3545;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .btn-delete {
+                width: 100%;
+                padding: 12px 10px;
+                font-size: 13px;
+            }
+        }
+
+        .btn-delete:hover {
+            transform: scale(1.05);
+            background: #c82333;
+        }
+
+        .student-list-item {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 15px;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .student-list-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                padding: 15px;
+            }
+        }
+
+        .student-list-item:hover {
+            background: #e8eaff;
+            transform: translateX(5px);
+        }
+
+        @media (max-width: 768px) {
+            .student-list-item:hover {
+                transform: none;
+            }
+        }
+
+        .delete-confirm {
+            display: none;
+            gap: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .delete-confirm {
+                width: 100%;
+                gap: 10px;
+            }
+        }
+
+        .delete-confirm.active {
+            display: flex;
+        }
+
+        .btn-confirm-delete {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            background: #dc3545;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .btn-confirm-delete {
+                flex: 1;
+                padding: 12px 10px;
+                font-size: 13px;
+            }
+        }
+
+        .btn-cancel-delete {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            background: #6c757d;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .btn-cancel-delete {
+                flex: 1;
+                padding: 12px 10px;
+                font-size: 13px;
+            }
+        }
+
+        .btn-confirm-delete:hover {
+            background: #c82333;
+        }
+
+        .btn-cancel-delete:hover {
+            background: #5a6268;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90%;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                padding: 20px 15px;
+                border-radius: 15px;
+                max-height: 85%;
+            }
+        }
+
+        .modal-header {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin: 0 0 20px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .modal-header {
+                font-size: 20px;
+                margin: 0 0 15px 0;
+            }
+        }
+
+        .scanner-container {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        #reader {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .close-modal {
+            background: #6c757d;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .close-modal:hover {
+            background: #5a6268;
+        }
+
+        .recap-screen {
+            display: none;
+        }
+
+        .recap-controls {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .recap-controls {
+                padding: 20px 15px;
+                border-radius: 15px;
+                margin-bottom: 15px;
+            }
+        }
+
+        .filter-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .filter-group {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .filter-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .filter-group select {
+                padding: 14px 12px;
+                font-size: 15px;
+            }
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .summary-cards {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .summary-card {
+                padding: 15px 10px;
+                border-radius: 12px;
+            }
+        }
+
+        .summary-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .summary-card h3 {
+                font-size: 13px;
+                margin: 0 0 8px 0;
+            }
+        }
+
+        .summary-card .value {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .summary-card .value {
+                font-size: 28px;
+            }
+        }
+
+        .summary-card.hadir .value {
+            color: #28a745;
+        }
+
+        .summary-card.izin .value {
+            color: #ffc107;
+        }
+
+        .summary-card.alfa .value {
+            color: #dc3545;
+        }
+
+        .recap-table {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow-x: auto;
+        }
+
+        @media (max-width: 768px) {
+            .recap-table {
+                padding: 15px 10px;
+                border-radius: 15px;
+            }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        @media (max-width: 768px) {
+            table {
+                font-size: 13px;
+            }
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            th {
+                padding: 10px 8px;
+                font-size: 12px;
+            }
+        }
+
+        th:first-child {
+            border-top-left-radius: 10px;
+        }
+
+        th:last-child {
+            border-top-right-radius: 10px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            td {
+                padding: 10px 8px;
+                font-size: 12px;
+            }
+        }
+
+        tr:hover {
+            background: #f8f9ff;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 2000;
+            display: none;
+            animation: slideInRight 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .toast {
+                bottom: 20px;
+                right: 15px;
+                left: 15px;
+                padding: 15px 20px;
+                font-size: 14px;
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast.success {
+            border-left: 5px solid #28a745;
+        }
+
+        .toast.error {
+            border-left: 5px solid #dc3545;
+        }
+
+        .toast.info {
+            border-left: 5px solid #17a2b8;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            margin: 0 0 10px 0;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .action-buttons,
+            .recap-controls,
+            .btn {
+                display: none !important;
+            }
+            .container {
+                max-width: 100%;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Login Screen -->
+  <div id="loginScreen" class="login-screen">
+   <div class="login-card">
+    <div class="login-header">
+     <h1>🏫 Absen Digital</h1>
+     <p>Sekolah Karakter Baitul A'laa</p>
+    </div>
+    <div id="errorMessage" class="error-message"></div>
+    <form id="loginForm">
+     <div class="form-group"><label for="username">Username</label> <input type="text" id="username" placeholder="Masukkan username" required>
+     </div>
+     <div class="form-group"><label for="password">Password</label> <input type="password" id="password" placeholder="Masukkan password" required>
+     </div><button type="submit" class="btn-login">Masuk</button>
+    </form>
+   </div>
+  </div><!-- Main Screen -->
+  <div id="mainScreen" class="main-screen">
+   <div class="container">
+    <div class="header-card">
+     <h1 class="school-name" id="schoolName">Sekolah Karakter Baitul A'laa</h1>
+     <p class="school-address" id="schoolAddress">Jl. Pendidikan No. 123, Jakarta</p>
+     <div class="date-info" id="dateInfo"></div>
+    </div>
+    <div class="action-buttons"><button class="btn btn-primary" id="btnScan"> 📷 <span id="textScan">Scan QR Code</span> </button> <button class="btn btn-success" id="btnSave"> 💾 <span id="textSave">Simpan Absensi</span> </button> <button class="btn btn-info" id="btnStudentList"> 👥 <span id="textList">Data Peserta</span> </button> <button class="btn btn-warning" id="btnRecap"> 📊 <span id="textRecap">Lihat Rekap</span> </button>
+    </div>
+    <div class="attendance-card">
+     <h2 class="card-title">Daftar Kehadiran Hari Ini</h2>
+     <div id="attendanceList" class="attendance-grid"></div>
+    </div>
+   </div>
+  </div><!-- Student List Screen -->
+  <div id="studentListScreen" class="recap-screen">
+   <div class="container">
+    <div class="header-card">
+     <h1 class="school-name">👥 Data Peserta</h1>
+     <p class="school-address">Kelola Data Mumi</p>
+    </div>
+    <div class="action-buttons"><button class="btn btn-success" id="btnAddStudentFromList"> ➕ <span id="textAddFromList">Tambah Data Peserta</span> </button> <button class="btn btn-warning" id="btnBackToMainFromList"> ⬅️ Kembali </button>
+    </div>
+    <div class="attendance-card">
+     <h2 class="card-title">Daftar Seluruh Peserta</h2>
+     <div id="studentListContainer" class="attendance-grid"></div>
+    </div>
+   </div>
+  </div><!-- Recap Screen -->
+  <div id="recapScreen" class="recap-screen">
+   <div class="container">
+    <div class="header-card">
+     <h1 class="school-name">📊 Rekap Kehadiran</h1>
+     <p class="school-address">Sekolah Karakter Baitul A'laa</p>
+    </div>
+    <div class="recap-controls">
+     <div class="filter-group">
+      <div><label>Filter Bulan</label> <select id="monthFilter"></select>
+      </div>
+      <div><label>Filter Tahun</label> <select id="yearFilter"></select>
+      </div>
+     </div>
+     <div class="action-buttons"><button class="btn btn-primary" id="btnPrint">🖨️ Cetak Rekap</button> <button class="btn btn-success" id="btnDownload">📥 Unduh Excel</button> <button class="btn btn-warning" id="btnBackToMain">⬅️ Kembali</button>
+     </div>
+    </div>
+    <div class="summary-cards" id="summaryCards"></div>
+    <div class="recap-table">
+     <h2 class="card-title">Tabel Kehadiran</h2>
+     <div id="recapTableContainer"></div>
+    </div>
+   </div>
+  </div><!-- Scanner Modal -->
+  <div id="scannerModal" class="modal">
+   <div class="modal-content">
+    <h2 class="modal-header">�� Scan Barcode Mumi</h2>
+    <div class="scanner-container">
+     <div id="reader"></div>
+    </div><button class="close-modal" id="closeScannerBtn">Tutup Scanner</button>
+   </div>
+  </div><!-- Add Student Modal -->
+  <div id="addStudentModal" class="modal">
+   <div class="modal-content">
+    <h2 class="modal-header">➕ Tambah Data Peserta</h2>
+    <form id="addStudentForm">
+     <div class="form-group"><label>ID Mumi</label> <input type="text" id="studentId" placeholder="Masukkan ID mumi (misal: 2024001)" required>
+     </div>
+     <div class="form-group"><label>Nama Lengkap</label> <input type="text" id="studentName" placeholder="Masukkan nama mumi" required>
+     </div><button type="submit" class="btn btn-success" style="width: 100%; margin-bottom: 10px;"> ✅ Simpan Data </button> <button type="button" class="close-modal" id="closeAddStudentBtn">Batal</button>
+    </form>
+   </div>
+  </div><!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+  <script>
+        const defaultConfig = {
+            nama_sekolah: "Sekolah Karakter Baitul A'laa",
+            alamat_sekolah: "Jl. Pendidikan No. 123, Jakarta",
+            text_tombol_scan: "Scan QR Code",
+            text_tombol_simpan: "Simpan Absensi",
+            text_tombol_tambah: "Tambah Data Peserta",
+            text_tombol_rekap: "Lihat Rekap",
+            text_tombol_data: "Data Peserta",
+            primary_color: "#667eea",
+            secondary_color: "#764ba2",
+            success_color: "#11998e",
+            text_color: "#333333",
+            background_color: "#f8f9ff"
+        };
+
+        let currentConfig = { ...defaultConfig };
+        let allData = [];
+        let students = new Map(); // Key: ID mumi, Value: {id, nama}
+        let html5QrCode = null;
+        let isScanning = false;
+
+        const VALID_DAYS = [0, 1, 2, 3, 4, 5, 6];
+
+        // LocalStorage Functions
+        function loadDataFromLocalStorage() {
+            const stored = localStorage.getItem('attendanceData');
+            if (stored) {
+                try {
+                    allData = JSON.parse(stored);
+                    updateStudentsMap();
+                    renderAttendanceList();
+                } catch (e) {
+                    allData = [];
+                }
+            }
+        }
+
+        function saveDataToLocalStorage() {
+            localStorage.setItem('attendanceData', JSON.stringify(allData));
+        }
+
+        function updateStudentsMap() {
+            students.clear();
+            allData.forEach(record => {
+                if (!students.has(record.id_mumi)) {
+                    students.set(record.id_mumi, {
+                        id: record.id_mumi,
+                        nama: record.nama
+                    });
+                }
+            });
+        }
+
+        async function onConfigChange(config) {
+            currentConfig = { ...config };
+            
+            const schoolNameEl = document.getElementById('schoolName');
+            if (schoolNameEl) {
+                schoolNameEl.textContent = config.nama_sekolah || defaultConfig.nama_sekolah;
+            }
+            
+            const schoolAddressEl = document.getElementById('schoolAddress');
+            if (schoolAddressEl) {
+                schoolAddressEl.textContent = config.alamat_sekolah || defaultConfig.alamat_sekolah;
+            }
+            
+            const textScanEl = document.getElementById('textScan');
+            if (textScanEl) {
+                textScanEl.textContent = config.text_tombol_scan || defaultConfig.text_tombol_scan;
+            }
+            
+            const textSaveEl = document.getElementById('textSave');
+            if (textSaveEl) {
+                textSaveEl.textContent = config.text_tombol_simpan || defaultConfig.text_tombol_simpan;
+            }
+            
+            const textAddEl = document.getElementById('textAdd');
+            if (textAddEl) {
+                textAddEl.textContent = config.text_tombol_tambah || defaultConfig.text_tombol_tambah;
+            }
+            
+            const textRecapEl = document.getElementById('textRecap');
+            if (textRecapEl) {
+                textRecapEl.textContent = config.text_tombol_rekap || defaultConfig.text_tombol_rekap;
+            }
+            
+            const textListEl = document.getElementById('textList');
+            if (textListEl) {
+                textListEl.textContent = config.text_tombol_data || defaultConfig.text_tombol_data;
+            }
+            
+            const textAddFromListEl = document.getElementById('textAddFromList');
+            if (textAddFromListEl) {
+                textAddFromListEl.textContent = config.text_tombol_tambah || defaultConfig.text_tombol_tambah;
+            }
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["nama_sekolah", config.nama_sekolah || defaultConfig.nama_sekolah],
+                ["alamat_sekolah", config.alamat_sekolah || defaultConfig.alamat_sekolah],
+                ["text_tombol_scan", config.text_tombol_scan || defaultConfig.text_tombol_scan],
+                ["text_tombol_simpan", config.text_tombol_simpan || defaultConfig.text_tombol_simpan],
+                ["text_tombol_tambah", config.text_tombol_tambah || defaultConfig.text_tombol_tambah],
+                ["text_tombol_rekap", config.text_tombol_rekap || defaultConfig.text_tombol_rekap],
+                ["text_tombol_data", config.text_tombol_data || defaultConfig.text_tombol_data]
+            ]);
+        }
+
+        async function initializeApp() {
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange,
+                    mapToCapabilities,
+                    mapToEditPanelValues
+                });
+            }
+
+            loadDataFromLocalStorage();
+            setupEventListeners();
+            updateDateInfo();
+        }
+
+        function setupEventListeners() {
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('btnScan').addEventListener('click', openScanner);
+            document.getElementById('btnSave').addEventListener('click', saveAttendance);
+            document.getElementById('btnStudentList').addEventListener('click', showStudentListScreen);
+            document.getElementById('btnAddStudentFromList').addEventListener('click', openAddStudentModal);
+            document.getElementById('btnBackToMainFromList').addEventListener('click', showMainScreen);
+            document.getElementById('btnRecap').addEventListener('click', showRecapScreen);
+            document.getElementById('closeScannerBtn').addEventListener('click', closeScanner);
+            document.getElementById('closeAddStudentBtn').addEventListener('click', closeAddStudentModal);
+            document.getElementById('addStudentForm').addEventListener('submit', handleAddStudent);
+            document.getElementById('btnBackToMain').addEventListener('click', showMainScreen);
+            document.getElementById('btnPrint').addEventListener('click', printRecap);
+            document.getElementById('btnDownload').addEventListener('click', downloadCSV);
+            document.getElementById('monthFilter').addEventListener('change', renderRecapData);
+            document.getElementById('yearFilter').addEventListener('change', renderRecapData);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMessage');
+
+            if (username === 'admin' && password === 'admin') {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('mainScreen').style.display = 'block';
+                showToast('Selamat datang, Admin!', 'success');
+            } else {
+                errorMsg.textContent = 'Username atau password salah!';
+                errorMsg.style.display = 'block';
+                setTimeout(() => {
+                    errorMsg.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        function updateDateInfo() {
+            const now = new Date();
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            
+            const dayName = days[now.getDay()];
+            const date = now.getDate();
+            const month = months[now.getMonth()];
+            const year = now.getFullYear();
+            
+            document.getElementById('dateInfo').textContent = `${dayName}, ${date} ${month} ${year}`;
+        }
+
+        function isValidDay() {
+            const today = new Date().getDay();
+            return VALID_DAYS.includes(today);
+        }
+
+        function getTodayDateString() {
+            const today = new Date();
+            return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+        }
+
+        function renderAttendanceList() {
+    const container = document.getElementById('attendanceList');
+    
+    if (!isValidDay()) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <h3>📅 Hari Ini Tidak Ada Absensi</h3>
+                <p>Absensi hanya dilakukan pada hari Senin, Selasa, dan Jumat</p>
+            </div>
+        `;
+        return;
+    }
+
+    if (students.size === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <h3>👥 Belum Ada Data Mumi</h3>
+                <p>Klik tombol "Tambah Data Peserta" untuk menambahkan mumi</p>
+            </div>
+        `;
+        return;
+    }
+
+    const todayDate = getTodayDateString();
+    const todayRecords = allData.filter(r => r.tanggal === todayDate);
+
+    container.innerHTML = '';
+    students.forEach((student, id_mumi) => {
+
+        // ⬅ COCOKKAN id_mumi (Map key) dengan id_mumi di record
+        const record = todayRecords.find(r => r.id_mumi === id_mumi);
+
+        const status = record ? record.status : 'Belum Absen';
+        const isHadir = status === 'Hadir';
+
+        const item = document.createElement('div');
+        item.className = 'attendance-item';
+
+        item.innerHTML = `
+            <div class="student-info">
+                <p class="student-name">${student.nama}</p>
+                <p class="student-nisn">ID: ${id_mumi}</p>
+            </div>
+
+            <div class="status-badge status-${status.toLowerCase().replace(' ', '-')}">
+                ${status}
+            </div>
+
+            ${
+                isHadir
+                ? `<div class="status-buttons"></div>` // tombol hilang
+                : `
+                    <div class="status-buttons">
+                        <button class="btn-status btn-izin" onclick="markStatus('${id_mumi}', 'Izin')">Izin</button>
+                        <button class="btn-status btn-alfa" onclick="markStatus('${id_mumi}', 'Alfa')">Alfa</button>
+                    </div>
+                `
+            }
+        `;
+
+        container.appendChild(item);
+    });
+}
+
+
+        function markStatus(id_mumi, status) {
+            if (!isValidDay()) {
+                showToast('Absensi hanya bisa dilakukan pada Senin, Selasa, dan Jumat', 'error');
+                return;
+            }
+
+            const student = students.get(id_mumi);
+            if (!student) return;
+
+            const todayDate = getTodayDateString();
+            const existingIndex = allData.findIndex(r => r.id_mumi === id_mumi && r.tanggal === todayDate);
+
+            if (existingIndex >= 0) {
+                allData[existingIndex].status = status;
+                showToast(`Status ${student.nama} diubah menjadi ${status}`, 'success');
+            } else {
+                const newRecord = {
+                    id: Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                    id_mumi: student.id,
+                    nama: student.nama,
+                    tanggal: todayDate,
+                    status: status,
+                    timestamp: Date.now()
+                };
+                allData.push(newRecord);
+                showToast(`${student.nama} ditandai ${status}`, 'success');
+            }
+
+            saveDataToLocalStorage();
+            renderAttendanceList();
+        }
+
+        async function openScanner() {
+            if (!isValidDay()) {
+                showToast('Absensi hanya bisa dilakukan pada Senin, Selasa, dan Jumat', 'error');
+                return;
+            }
+
+            document.getElementById('scannerModal').classList.add('active');
+            
+            if (!html5QrCode) {
+                html5QrCode = new Html5Qrcode("reader");
+            }
+
+            if (!isScanning) {
+                try {
+                    await html5QrCode.start(
+                        { facingMode: "environment" },
+                        { fps: 10, qrbox: { width: 250, height: 250 } },
+                        onScanSuccess,
+                        onScanFailure
+                    );
+                    isScanning = true;
+                } catch (err) {
+                    showToast('Gagal membuka kamera. Pastikan izin kamera diberikan.', 'error');
+                    closeScanner();
+                }
+            }
+        }
+
+        function onScanSuccess(decodedText, decodedResult) {
+            const id_mumi = decodedText.trim();
+            const student = students.get(id_mumi);
+            
+            if (!student) {
+                showToast('ID tidak ditemukan dalam database', 'error');
+                return;
+            }
+
+            const todayDate = getTodayDateString();
+            const existingIndex = allData.findIndex(r => r.id_mumi === id_mumi && r.tanggal === todayDate);
+
+            if (existingIndex >= 0) {
+                if (allData[existingIndex].status === 'Hadir') {
+                    showToast(`${student.nama} sudah tercatat hadir`, 'info');
+                } else {
+                    allData[existingIndex].status = 'Hadir';
+                    saveDataToLocalStorage();
+                    renderAttendanceList();
+                    showToast(`${student.nama} berhasil diabsen!`, 'success');
+                    closeScanner();
+                }
+            } else {
+                const newRecord = {
+                    id: Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                    id_mumi: student.id,
+                    nama: student.nama,
+                    tanggal: todayDate,
+                    status: 'Hadir',
+                    timestamp: Date.now()
+                };
+                allData.push(newRecord);
+                updateStudentsMap();
+                saveDataToLocalStorage();
+                renderAttendanceList();
+                showToast(`${student.nama} berhasil diabsen!`, 'success');
+                closeScanner();
+            }
+        }
+
+        function onScanFailure(error) {
+        }
+
+        async function closeScanner() {
+            if (html5QrCode && isScanning) {
+                try {
+                    await html5QrCode.stop();
+                    isScanning = false;
+                } catch (err) {
+                }
+            }
+            document.getElementById('scannerModal').classList.remove('active');
+        }
+
+        function getStudentIdFromURL() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('id'); // ambil ?id=xxxx dari URL
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    const idFromURL = getStudentIdFromURL();
+
+    if (idFromURL) {
+        onScanSuccess(idFromURL);  
+    }
+});
+
+
+        function openAddStudentModal() {
+            document.getElementById('addStudentModal').classList.add('active');
+        }
+
+        function closeAddStudentModal() {
+            document.getElementById('addStudentModal').classList.remove('active');
+            document.getElementById('addStudentForm').reset();
+        }
+
+        function handleAddStudent(e) {
+            e.preventDefault();
+            
+            const id_mumi = document.getElementById('studentId').value.trim();
+            const nama = document.getElementById('studentName').value.trim();
+
+            if (!id_mumi || !nama) {
+                showToast('ID dan Nama harus diisi', 'error');
+                return;
+            }
+
+            if (students.has(id_mumi)) {
+                showToast('ID sudah terdaftar', 'error');
+                return;
+            }
+
+            const todayDate = getTodayDateString();
+            const newRecord = {
+                id: Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                id_mumi: id_mumi,
+                nama: nama,
+                tanggal: todayDate,
+                status: 'Belum Absen',
+                timestamp: Date.now()
+            };
+
+            allData.push(newRecord);
+            updateStudentsMap();
+            saveDataToLocalStorage();
+            renderAttendanceList();
+            showToast(`Mumi ${nama} (ID: ${id_mumi}) berhasil ditambahkan`, 'success');
+            closeAddStudentModal();
+        }
+
+        function saveAttendance() {
+            showToast('Data absensi tersimpan otomatis di browser Anda', 'success');
+        }
+
+        function showRecapScreen() {
+            document.getElementById('mainScreen').style.display = 'none';
+            document.getElementById('recapScreen').style.display = 'block';
+            
+            populateFilters();
+            renderRecapData();
+        }
+
+        function showMainScreen() {
+            document.getElementById('recapScreen').style.display = 'none';
+            document.getElementById('studentListScreen').style.display = 'none';
+            document.getElementById('mainScreen').style.display = 'block';
+        }
+
+        function showStudentListScreen() {
+            document.getElementById('mainScreen').style.display = 'none';
+            document.getElementById('recapScreen').style.display = 'none';
+            document.getElementById('studentListScreen').style.display = 'block';
+            renderStudentList();
+        }
+
+        function renderStudentList() {
+            const container = document.getElementById('studentListContainer');
+            
+            if (students.size === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>👥 Belum Ada Data Mumi</h3>
+                        <p>Klik tombol "Tambah Data Peserta" untuk menambahkan mumi</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            const studentsArray = Array.from(students.values());
+            studentsArray.sort((a, b) => a.nama.localeCompare(b.nama));
+
+            studentsArray.forEach(student => {
+                const item = document.createElement('div');
+                item.className = 'student-list-item';
+                item.innerHTML = `
+                    <div class="student-info">
+                        <p class="student-name">${student.nama}</p>
+                        <p class="student-nisn">ID: ${student.id}</p>
+                    </div>
+                    <div class="delete-actions">
+                        <button class="btn-delete" onclick="confirmDeleteStudent('${student.id}', this)">🗑️ Hapus</button>
+                        <div class="delete-confirm">
+                            <button class="btn-confirm-delete" onclick="deleteStudent('${student.id}')">Ya, Hapus</button>
+                            <button class="btn-cancel-delete" onclick="cancelDelete(this)">Batal</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function confirmDeleteStudent(nama, btnElement) {
+            const deleteActions = btnElement.parentElement;
+            const btnDelete = deleteActions.querySelector('.btn-delete');
+            const confirmDiv = deleteActions.querySelector('.delete-confirm');
+            
+            btnDelete.style.display = 'none';
+            confirmDiv.classList.add('active');
+        }
+
+        function cancelDelete(btnElement) {
+            const deleteActions = btnElement.parentElement.parentElement;
+            const btnDelete = deleteActions.querySelector('.btn-delete');
+            const confirmDiv = deleteActions.querySelector('.delete-confirm');
+            
+            confirmDiv.classList.remove('active');
+            btnDelete.style.display = 'block';
+        }
+
+        function deleteStudent(id_mumi) {
+            const student = students.get(id_mumi);
+            const nama = student ? student.nama : id_mumi;
+            
+            allData = allData.filter(record => record.id_mumi !== id_mumi);
+            
+            students.delete(id_mumi);
+            
+            saveDataToLocalStorage();
+            renderStudentList();
+            renderAttendanceList();
+            
+            showToast(`Data ${nama} berhasil dihapus`, 'success');
+        }
+
+        function populateFilters() {
+            const monthFilter = document.getElementById('monthFilter');
+            const yearFilter = document.getElementById('yearFilter');
+            
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            monthFilter.innerHTML = '<option value="">Semua Bulan</option>';
+            months.forEach((month, index) => {
+                const option = document.createElement('option');
+                option.value = index + 1;
+                option.textContent = month;
+                if (index === new Date().getMonth()) {
+                    option.selected = true;
+                }
+                monthFilter.appendChild(option);
+            });
+
+            const currentYear = new Date().getFullYear();
+            yearFilter.innerHTML = '';
+            for (let year = currentYear; year >= currentYear - 5; year--) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                if (year === currentYear) {
+                    option.selected = true;
+                }
+                yearFilter.appendChild(option);
+            }
+        }
+
+        function renderRecapData() {
+            const selectedMonth = document.getElementById('monthFilter').value;
+            const selectedYear = document.getElementById('yearFilter').value;
+            
+            let filteredData = allData.filter(record => {
+                const recordDate = new Date(record.tanggal);
+                const recordDay = recordDate.getDay();
+                
+                if (!VALID_DAYS.includes(recordDay)) return false;
+                
+                if (selectedMonth && recordDate.getMonth() + 1 !== parseInt(selectedMonth)) return false;
+                if (selectedYear && recordDate.getFullYear() !== parseInt(selectedYear)) return false;
+                
+                return true;
+            });
+
+            renderSummaryCards(filteredData);
+            renderRecapTable(filteredData);
+        }
+
+        function renderSummaryCards(data) {
+            const container = document.getElementById('summaryCards');
+            
+            const hadir = data.filter(r => r.status === 'Hadir').length;
+            const izin = data.filter(r => r.status === 'Izin').length;
+            const alfa = data.filter(r => r.status === 'Alfa').length;
+            
+            container.innerHTML = `
+                <div class="summary-card hadir">
+                    <h3>Hadir</h3>
+                    <p class="value">${hadir}</p>
+                </div>
+                <div class="summary-card izin">
+                    <h3>Izin</h3>
+                    <p class="value">${izin}</p>
+                </div>
+                <div class="summary-card alfa">
+                    <h3>Alfa</h3>
+                    <p class="value">${alfa}</p>
+                </div>
+            `;
+        }
+
+        function renderRecapTable(data) {
+            const container = document.getElementById('recapTableContainer');
+            
+            if (data.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>📊 Belum Ada Data Rekap</h3>
+                        <p>Pilih filter bulan dan tahun untuk melihat rekap kehadiran</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const sortedData = [...data].sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal));
+            
+            let tableHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Hari</th>
+                            <th>Nama</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            
+            sortedData.forEach(record => {
+                const date = new Date(record.tanggal);
+                const dayName = days[date.getDay()];
+                const formattedDate = `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
+                
+                tableHTML += `
+                    <tr>
+                        <td>${formattedDate}</td>
+                        <td>${dayName}</td>
+                        <td>${record.nama} (ID: ${record.id_mumi})</td>
+                        <td><span class="status-badge status-${record.status.toLowerCase()}">${record.status}</span></td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `
+                    </tbody>
+                </table>
+            `;
+
+            container.innerHTML = tableHTML;
+        }
+
+        function printRecap() {
+            window.print();
+        }
+
+        function downloadCSV() {
+            const selectedMonth = document.getElementById('monthFilter').value;
+            const selectedYear = document.getElementById('yearFilter').value;
+            
+            let filteredData = allData.filter(record => {
+                const recordDate = new Date(record.tanggal);
+                const recordDay = recordDate.getDay();
+                
+                if (!VALID_DAYS.includes(recordDay)) return false;
+                if (selectedMonth && recordDate.getMonth() + 1 !== parseInt(selectedMonth)) return false;
+                if (selectedYear && recordDate.getFullYear() !== parseInt(selectedYear)) return false;
+                
+                return true;
+            });
+
+            if (filteredData.length === 0) {
+                showToast('Tidak ada data untuk diunduh', 'error');
+                return;
+            }
+
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            
+            // Create HTML table for Excel
+            let excelHTML = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="utf-8">
+                    <!--[if gte mso 9]>
+                    <xml>
+                        <x:ExcelWorkbook>
+                            <x:ExcelWorksheets>
+                                <x:ExcelWorksheet>
+                                    <x:Name>Rekap Absensi</x:Name>
+                                    <x:WorksheetOptions>
+                                        <x:DisplayGridlines/>
+                                    </x:WorksheetOptions>
+                                </x:ExcelWorksheet>
+                            </x:ExcelWorksheets>
+                        </x:ExcelWorkbook>
+                    </xml>
+                    <![endif]-->
+                    <style>
+                        table { border-collapse: collapse; width: 100%; }
+                        th { background-color: #667eea; color: white; font-weight: bold; padding: 10px; border: 1px solid #000; }
+                        td { padding: 8px; border: 1px solid #000; }
+                    </style>
+                </head>
+                <body>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Hari</th>
+                                <th>ID Mumi</th>
+                                <th>Nama</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            filteredData.forEach(record => {
+                const date = new Date(record.tanggal);
+                const dayName = days[date.getDay()];
+                const formattedDate = `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
+                excelHTML += `
+                    <tr>
+                        <td>${formattedDate}</td>
+                        <td>${dayName}</td>
+                        <td>${record.id_mumi}</td>
+                        <td>${record.nama}</td>
+                        <td>${record.status}</td>
+                    </tr>
+                `;
+            });
+
+            excelHTML += `
+                        </tbody>
+                    </table>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob([excelHTML], { type: 'application/vnd.ms-excel' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', `rekap_absensi_${selectedYear}_${selectedMonth || 'semua'}.xls`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast('File Excel berhasil diunduh', 'success');
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type}`;
+            toast.style.display = 'block';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        window.markStatus = markStatus;
+        window.confirmDeleteStudent = confirmDeleteStudent;
+        window.cancelDelete = cancelDelete;
+        window.deleteStudent = deleteStudent;
+
+        initializeApp();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a0d86ee509aafdd',t:'MTc2MzUzMjQ0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
